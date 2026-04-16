@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Health Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Telegram Web App</p>
+        <h1>Панель здоровья</h1>
+      </div>
+      <button class="icon-button" type="button" aria-label="Открыть уведомления">
+        <svg class="ui-icon ui-icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="5.5" r="1.8"></circle>
+          <circle cx="12" cy="12" r="1.8"></circle>
+          <circle cx="12" cy="18.5" r="1.8"></circle>
+        </svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="hero-card glass">
+        <div class="hero-copy">
+          <span class="hero-chip">Текущие показатели</span>
+          <h2>Ваше состояние за сегодня</h2>
+          <p>Сводка по активности, пульсу, стрессу и сну в одном мобильном экране.</p>
+        </div>
+        <div class="hero-graph" aria-hidden="true">
+          <span class="graph-band orange"></span>
+          <span class="graph-band yellow"></span>
+          <span class="graph-band blue"></span>
+        </div>
+      </section>
+
+      <section class="section-block" data-section="dashboard">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Сегодня</p>
+            <h3>Текущие показатели</h3>
+          </div>
+          <button class="text-button" type="button">Обновить</button>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card" data-widget="pulse">
+            <div class="metric-icon heart"></div>
+            <div class="metric-copy">
+              <div class="metric-title-row">
+                <h4>76 уд/м</h4>
+                <span class="metric-pill warm">64-140</span>
+              </div>
+              <p>Пульс в пределах дневной активности.</p>
+              <div class="progress-track pulse">
+                <span style="width: 58%"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="metric-card" data-widget="stress">
+            <div class="metric-icon stress"></div>
+            <div class="metric-copy">
+              <div class="metric-title-row">
+                <h4>Умеренное</h4>
+                <span class="metric-dot"></span>
+              </div>
+              <p>Стресс держится в комфортной зоне.</p>
+              <div class="segmented-scale">
+                <span class="blue"></span>
+                <span class="green"></span>
+                <span class="yellow active"></span>
+                <span class="orange"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="metric-card" data-widget="oxygen">
+            <div class="metric-icon oxygen"></div>
+            <div class="metric-copy">
+              <div class="metric-title-row">
+                <h4>95%</h4>
+                <span class="metric-pill cool">Во сне</span>
+              </div>
+              <p>Средний уровень кислорода в крови во время сна.</p>
+              <div class="progress-track oxygen">
+                <span style="width: 95%"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="metric-card featured" data-widget="activity">
+            <div class="summary-list">
+              <div class="summary-item">
+                <span class="summary-badge steps"></span>
+                <div>
+                  <strong>9 135 шаг.</strong>
+                  <p>Активность</p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-badge time"></span>
+                <div>
+                  <strong>89 мин.</strong>
+                  <p>В движении</p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-badge kcal"></span>
+                <div>
+                  <strong>308 ккал</strong>
+                  <p>Потрачено</p>
+                </div>
+              </div>
+            </div>
+            <div class="featured-ring" aria-hidden="true">
+              <span class="ring ring-outer"></span>
+              <span class="ring ring-middle"></span>
+              <span class="ring ring-inner"></span>
+            </div>
+          </article>
+        </div>
+
+        <article class="goal-card">
+          <div>
+            <p class="goal-label">Дневная цель</p>
+            <h3>9 135</h3>
+            <p>/6 000 шагов</p>
+          </div>
+          <div class="goal-side">
+            <span class="goal-badge">152%</span>
+            <div class="goal-track">
+              <span style="width: 100%"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tips-card">
+          <div class="tips-illustration" aria-hidden="true"></div>
+          <div>
+            <span class="tips-chip">Советы</span>
+            <h4>Режим сна</h4>
+            <p>Ведите трек сна 7 дней подряд, чтобы определить устойчивый ритм и дать рекомендации по восстановлению.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-block hidden" data-section="widgets">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Раздел</p>
+            <h3>Виджеты</h3>
+          </div>
+        </div>
+
+        <div class="widget-grid">
+          <article class="widget-card active" data-widget="pulse">
+            <div>
+              <h4>Пульс</h4>
+              <p>Карточка с диапазоном и графиком.</p>
+            </div>
+            <div class="widget-actions">
+              <div class="order-controls">
+                <button class="order-button" type="button" data-move="up" data-widget-move="pulse" aria-label="Поднять виджет Пульс выше">↑</button>
+                <button class="order-button" type="button" data-move="down" data-widget-move="pulse" aria-label="Опустить виджет Пульс ниже">↓</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked data-widget-toggle="pulse">
+                <span></span>
+              </label>
+            </div>
+          </article>
+
+          <article class="widget-card active" data-widget="stress">
+            <div>
+              <h4>Стресс</h4>
+              <p>Сегментированная шкала нагрузки.</p>
+            </div>
+            <div class="widget-actions">
+              <div class="order-controls">
+                <button class="order-button" type="button" data-move="up" data-widget-move="stress" aria-label="Поднять виджет Стресс выше">↑</button>
+                <button class="order-button" type="button" data-move="down" data-widget-move="stress" aria-label="Опустить виджет Стресс ниже">↓</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked data-widget-toggle="stress">
+                <span></span>
+              </label>
+            </div>
+          </article>
+
+          <article class="widget-card active" data-widget="oxygen">
+            <div>
+              <h4>Кислород</h4>
+              <p>Показатель SpO2 во время сна.</p>
+            </div>
+            <div class="widget-actions">
+              <div class="order-controls">
+                <button class="order-button" type="button" data-move="up" data-widget-move="oxygen" aria-label="Поднять виджет Кислород выше">↑</button>
+                <button class="order-button" type="button" data-move="down" data-widget-move="oxygen" aria-label="Опустить виджет Кислород ниже">↓</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked data-widget-toggle="oxygen">
+                <span></span>
+              </label>
+            </div>
+          </article>
+
+          <article class="widget-card active" data-widget="activity">
+            <div>
+              <h4>Активность</h4>
+              <p>Шаги, минуты и калории в одной карточке.</p>
+            </div>
+            <div class="widget-actions">
+              <div class="order-controls">
+                <button class="order-button" type="button" data-move="up" data-widget-move="activity" aria-label="Поднять виджет Активность выше">↑</button>
+                <button class="order-button" type="button" data-move="down" data-widget-move="activity" aria-label="Опустить виджет Активность ниже">↓</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" checked data-widget-toggle="activity">
+                <span></span>
+              </label>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block hidden" data-section="settings">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Раздел</p>
+            <h3>Настройки</h3>
+          </div>
+        </div>
+
+        <article class="settings-card">
+          <div class="settings-item">
+            <div>
+              <h4>Выбор интерфейса</h4>
+              <p>Переключайте визуальный стиль экрана.</p>
+            </div>
+            <div class="theme-picker" role="tablist" aria-label="Выбор интерфейса">
+              <button class="theme-option active" type="button" data-theme="light">Светлый</button>
+              <button class="theme-option" type="button" data-theme="soft">Soft</button>
+              <button class="theme-option" type="button" data-theme="contrast">Контраст</button>
+            </div>
+          </div>
+
+          <div class="settings-item">
+            <div>
+              <h4>Добавить новые виджеты</h4>
+              <p>Подключайте нужные блоки на главный экран.</p>
+            </div>
+            <button class="add-widget" type="button" id="add-widget-button">Добавить виджет</button>
+          </div>
+
+          <div class="settings-item">
+            <div>
+              <h4>Компактный режим</h4>
+              <p>Уменьшает отступы и делает карточки плотнее.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="density-toggle">
+              <span></span>
+            </label>
+          </div>
+        </article>
+
+        <article class="widget-library hidden" id="widget-library">
+          <div class="widget-library-head">
+            <h4>Доступные виджеты</h4>
+            <button class="text-button" type="button" id="close-library">Закрыть</button>
+          </div>
+          <div class="library-grid">
+            <button class="library-tile" type="button">Сон</button>
+            <button class="library-tile" type="button">Гидратация</button>
+            <button class="library-tile" type="button">Медитация</button>
+            <button class="library-tile" type="button">Давление</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" type="button" data-target="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.75 10.25L12 4l7.25 6.25"></path>
+          <path d="M7.25 9.75v8.5h9.5v-8.5"></path>
+        </svg>
+        <span>Главная</span>
+      </button>
+      <button class="nav-item" type="button" data-target="widgets">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4.75" y="5.75" width="14.5" height="12.5" rx="3"></rect>
+          <path d="M8 10h8"></path>
+          <path d="M8 14h5"></path>
+          <path d="M16.5 16.5l2.75 2.75"></path>
+        </svg>
+        <span>Виджеты</span>
+      </button>
+      <button class="nav-item" type="button" data-target="settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8.25" r="3.75"></circle>
+          <path d="M5.5 19.25c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8"></path>
+        </svg>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
